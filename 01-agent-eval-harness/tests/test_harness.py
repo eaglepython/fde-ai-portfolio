@@ -75,3 +75,28 @@ def test_curation_flags(examples):
     flagged = [e for e in examples if quality_flags(e)]
     assert isinstance(flagged, list)
     assert 0.0 <= quality_score(["short_question"]) <= 1.0
+
+
+def test_llm_agent_end_to_end(examples):
+    """The real-model path runs end to end.
+
+    A deterministic mock stands in for a real LLM, which proves the full chain
+    connects: prompt building, the provider call, answer parsing, and judging.
+    To run an actual model, swap the mock for providers.get_provider with
+    'openai', 'anthropic', or 'local' (any OpenAI-compatible server on your GPU).
+    """
+    from agenteval.agents import get_agent
+
+    q2ans = {ex.question: ex.gold_answer for ex in examples}
+
+    def mock_llm(prompt: str) -> str:
+        for q, a in q2ans.items():
+            if q and q in prompt and a is not None:
+                return f"Based on the evidence, the answer is {a}."
+        return "unknown"
+
+    agent = get_agent("llm", provider=mock_llm)
+    result = evaluate(examples, agent)
+    assert "execution_accuracy" in result["summary"]
+    # a correct mock model should score high: parsing and judging accept its answers
+    assert result["summary"]["execution_accuracy"] > 0.8

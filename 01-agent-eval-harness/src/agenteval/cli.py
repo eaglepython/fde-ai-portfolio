@@ -52,7 +52,7 @@ def main(argv=None):
     e = sub.add_parser("evaluate", help="run an agent and score it")
     e.add_argument("--data", required=True)
     e.add_argument("--agent", default="baseline", choices=["baseline", "oracle", "llm"])
-    e.add_argument("--provider", default="openai", choices=["openai", "anthropic"])
+    e.add_argument("--provider", default="openai", choices=["openai", "anthropic", "local"])
     e.add_argument("--k", type=int, default=5)
     e.add_argument("--limit", type=int, default=None)
     e.add_argument("--out", default="reports")

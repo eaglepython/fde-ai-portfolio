@@ -97,18 +97,54 @@ PYTHONPATH=src python -m pytest -q
 
 Get the full FinQA dataset (optional): `bash scripts/get_data.sh`.
 
-## Plug in a real model
+## Run a real model
+
+The default runs use the oracle (which validates the judge) and transparent
+baselines, so the whole harness works offline with no API key. To score a real
+model, point the `llm` agent at a provider. The end-to-end path (prompt building,
+the model call, answer parsing, judging) is covered by a test,
+`test_llm_agent_end_to_end`, so you know the wiring is sound before you spend a
+token.
+
+Hosted API:
+
+```bash
+export OPENAI_API_KEY=sk-...        # or ANTHROPIC_API_KEY
+python -m agenteval.cli evaluate --data data/sample/dev_sample.json --agent llm --provider openai
+```
+
+A real open-weights model on your own GPU, no API key, via any OpenAI-compatible
+server (Ollama, vLLM, LM Studio, llama.cpp):
+
+```bash
+ollama run llama3.1                 # serves an OpenAI-compatible API on :11434
+export OPENAI_BASE_URL=http://localhost:11434/v1
+export LOCAL_MODEL=llama3.1
+python -m agenteval.cli evaluate --data data/sample/dev_sample.json --agent llm --provider local
+```
+
+Or in code:
 
 ```python
 from agenteval.datasets.finqa import FinQAAdapter
 from agenteval.agents import LLMAgent
-from agenteval.providers import openai_provider   # or anthropic_provider
+from agenteval.providers import openai_provider, anthropic_provider, local_provider
 from agenteval.evaluate import evaluate
 
 examples = FinQAAdapter().load("data/sample/dev_sample.json")
-agent = LLMAgent(openai_provider("gpt-4o-mini"))   # reads OPENAI_API_KEY
+agent = LLMAgent(openai_provider("gpt-4o-mini"))   # or local_provider("llama3.1")
 print(evaluate(examples, agent, k=5)["summary"])
 ```
+
+**What to expect.** FinQA is hard: human experts reach about 91% execution
+accuracy in the original FinQA paper, and strong general models score well below
+that. For current per-model numbers, see the published leaderboards
+([HELM Finance](https://nlp.stanford.edu/helm/finance/) and the
+[Open FinLLM Leaderboard](https://huggingface.co/blog/leaderboard-finbench))
+rather than any figure baked into this repo, since a real model's score depends
+on the model, the prompt, and the retrieval you give it. That is exactly why the
+harness exists: so the number you report is one you measured, not one you
+borrowed.
 
 ## Extend to a new domain
 
