@@ -28,7 +28,7 @@ discipline outlasts any single model.
 | # | Project | Why it matters | Headline result |
 |---|---|---|---|
 | 01 | [Agent Eval Harness](01-agent-eval-harness) | the trustworthy scoreboard every other project builds on: is an LLM system fit to ship? | oracle 100% validates the harness; retrieval recall@5 = 77% |
-| 02 | [RAG Retrieval Lab](02-rag-retrieval-lab) | retrieval is the ceiling on every RAG answer, so measure it before blaming the model | TF-IDF beats BM25 here; recall@5 = 0.75 (n=300) |
+| 02 | [RAG Retrieval Lab](02-rag-retrieval-lab) | retrieval is the ceiling on every RAG answer, so measure it before blaming the model | TF-IDF and dense (LSA) tie at recall@5 = 0.75, both beat BM25 (n=300) |
 | 03 | [Tool-Using Agent](03-tool-using-agent) | an observable trace turns an agent failure into a diagnosis instead of a guess | correct trace: 995 = 339,235 - 338,240 |
 | 04 | [LLM Eval & Regression Suite](04-llm-eval-regression) | catches a broken capability in CI before it ships, even when overall accuracy looks fine | gate catches a hidden subtract regression (1.00 -> 0.10) |
 | 05 | [Data Quality Studio](05-data-quality-studio) | corrupt or duplicated data silently poisons every metric; this catches it first | flags 9% of items; finds 18 near-duplicate pairs |
