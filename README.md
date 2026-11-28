@@ -66,12 +66,6 @@ cd 02-rag-retrieval-lab && python retrieval_lab.py   # for example
 Project 01 is a full package with tests, CI, Docker, a CLI, and a Streamlit
 dashboard; see its README.
 
-## Learn the builds
-
-[`walkthrough.ipynb`](walkthrough.ipynb) walks through all six projects with the
-rationale, the basics explained from the ground up, and check-your-understanding
-questions, so the portfolio doubles as a study guide.
-
 ## License
 
 MIT. Research and engineering projects; not investment or medical advice.
