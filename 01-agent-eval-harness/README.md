@@ -15,21 +15,35 @@ Demonstrated on financial QA (FinQA). Domain-agnostic core; extend to any domain
 
 ---
 
-## Why this exists
+## Problem
 
-Shipping an LLM agent is easy. Knowing whether it is good enough to put in front of
-a partner is not. That takes two things most demos skip: a real **evaluation harness**
-that measures the agent against ground truth and breaks the result down by where it
-fails, and a **data-curation pipeline** that finds the weak items in your training and
-evaluation sets before they poison your metrics.
+Shipping an LLM agent is easy. Knowing whether it is good enough to put in front of a
+real user is not. Most demos skip the two things that actually tell you: an evaluation
+harness that measures the agent against ground truth and shows where it fails, and a
+data-curation pipeline that catches the weak items in your training and evaluation sets
+before they poison your metrics.
 
-This project is both, built to be reused. The core is domain-agnostic; financial QA is
-the worked example because FinQA ships gold answers, reasoning programs, and gold
-evidence, which makes every number here checkable rather than hand-waved.
+## Goal
 
-It is deliberately runnable with **no API access and no model downloads**: a transparent
-heuristic baseline and a deterministic numeric judge let the whole pipeline run on real
-data out of the box. Plug in OpenAI, Anthropic, or any callable to evaluate a real model.
+One reusable, trustworthy way to answer "is this system good enough, and is it getting
+better or worse" on every change, instead of eyeballing a one-off demo.
+
+## Approach
+
+A domain-agnostic evaluation and curation core, with financial QA (FinQA) as the worked
+example because it ships gold answers, reasoning programs, and gold evidence, so every
+number here is checkable rather than hand-waved. Retrieval, pluggable agents, a
+deterministic numeric judge plus optional LLM-as-judge, a question taxonomy,
+failure-mode analysis, and data-quality curation, all packaged with tests, CI, Docker, a
+CLI, and a Streamlit dashboard. It runs with no API access and no model downloads; plug
+in OpenAI, Anthropic, or any callable to grade a real model.
+
+## Impact
+
+The oracle agent scores 100%, which proves the judge and the plumbing are sound before
+any real model is trusted against them. This is the foundation the other five projects
+build on, and a reusable backbone for judging whether any LLM system is fit to ship, in
+any domain, that keeps paying off long after a specific model is swapped out.
 
 ## What it demonstrates
 

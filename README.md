@@ -14,24 +14,25 @@ Joseph Bidias &nbsp;·&nbsp; [the7thsenselab.vercel.app](https://the7thsenselab.
 
 ---
 
-Anyone can get an LLM to answer a question in a demo. The forward-deployed job is
-making that answer reliable enough to put in front of a partner, and proving it.
-That takes evaluation, retrieval you can measure, agents you can observe, a gate
-that stops regressions, and data you have actually profiled. These six projects
-are each one of those pieces, built end to end on **real public data** and
-designed to run with **no API key and no model download**, so every number here is
-reproducible.
+Anyone can get an LLM to answer a question in a demo. The part that actually
+matters is making that answer reliable enough to put in front of real users, and
+proving that it is. That takes evaluation you can trust, retrieval you can measure,
+agents you can observe, a gate that stops regressions, and data you have actually
+profiled. These six projects are each one of those pieces, built end to end on
+**real public data** across finance and healthcare, and designed to run with **no
+API key and no model download**, so every number here is reproducible and the
+discipline outlasts any single model.
 
 ## The projects
 
-| # | Project | What it demonstrates | Headline result |
+| # | Project | Why it matters | Headline result |
 |---|---|---|---|
-| 01 | [Agent Eval Harness](01-agent-eval-harness) | evaluation + data curation framework (RAG, agents, judging, taxonomy) | oracle 100% validates the harness; retrieval recall@5 = 77% |
-| 02 | [RAG Retrieval Lab](02-rag-retrieval-lab) | retrieval quality, measured and compared | TF-IDF beats BM25 here; recall@5 = 0.75 (n=300) |
-| 03 | [Tool-Using Agent](03-tool-using-agent) | a ReAct-style tool loop with a full observable trace | correct trace: 995 = 339,235 - 338,240 |
-| 04 | [LLM Eval & Regression Suite](04-llm-eval-regression) | per-category scoring + a CI regression gate | gate catches a hidden subtract regression (1.00 -> 0.10) |
-| 05 | [Data Quality Studio](05-data-quality-studio) | taxonomy, quality checks, duplicate detection, labeling export | flags 9% of items; finds 18 near-duplicate pairs |
-| 06 | [Healthcare Domain Transfer](06-healthcare-domain-transfer) | the same harness on medical QA (PubMedQA) | transfers domains; exposes class-imbalance failure |
+| 01 | [Agent Eval Harness](01-agent-eval-harness) | the trustworthy scoreboard every other project builds on: is an LLM system fit to ship? | oracle 100% validates the harness; retrieval recall@5 = 77% |
+| 02 | [RAG Retrieval Lab](02-rag-retrieval-lab) | retrieval is the ceiling on every RAG answer, so measure it before blaming the model | TF-IDF beats BM25 here; recall@5 = 0.75 (n=300) |
+| 03 | [Tool-Using Agent](03-tool-using-agent) | an observable trace turns an agent failure into a diagnosis instead of a guess | correct trace: 995 = 339,235 - 338,240 |
+| 04 | [LLM Eval & Regression Suite](04-llm-eval-regression) | catches a broken capability in CI before it ships, even when overall accuracy looks fine | gate catches a hidden subtract regression (1.00 -> 0.10) |
+| 05 | [Data Quality Studio](05-data-quality-studio) | corrupt or duplicated data silently poisons every metric; this catches it first | flags 9% of items; finds 18 near-duplicate pairs |
+| 06 | [Healthcare Domain Transfer](06-healthcare-domain-transfer) | proves the toolkit is domain-agnostic and stays honest under class imbalance | transfers domains; exposes class-imbalance failure |
 
 ## Skills map (what an FDE or AI-engineering reviewer is looking for)
 

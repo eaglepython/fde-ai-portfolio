@@ -1,10 +1,30 @@
 # 04 - LLM Evaluation and Regression Suite
 
-Shipping a prompt or model change without an eval is how agents silently regress.
-This is a small evaluation framework that runs several systems over the same
-benchmark, scores them by question type, and runs a **regression gate** you can
-put in CI: it fails a candidate if it drops on any category versus a baseline by
-more than a threshold, even if overall accuracy looks fine.
+## Problem
+
+A single overall accuracy number hides regressions. You change a prompt or a
+model, the headline barely moves, and you have quietly broken one capability
+while getting luckier on another. That is how teams ship broken capabilities
+without noticing.
+
+## Goal
+
+Catch a broken capability before it merges, automatically, instead of trusting
+one top-line score.
+
+## Approach
+
+Run several systems over the same benchmark, score them by question type, and
+apply a regression gate you can put in CI. It fails a candidate if any category
+drops against a baseline by more than a threshold, even when overall accuracy
+looks fine.
+
+## Impact
+
+This is the difference between catching a broken capability in a pull request and
+shipping it to users. The gate lets a team keep changing prompts and models over a
+system's whole life without slowly eroding quality, and it runs unchanged on real
+model outputs.
 
 ## Systems under test (n = 298)
 
@@ -43,10 +63,10 @@ the gate flags that table aggregations collapsed:
 
 ## What this shows
 
-A single overall accuracy number hides regressions. `no_table_ops` looks almost
-identical to the baseline at the top line, yet it has lost an entire capability.
-Per-category gating is what catches that before it ships, which is the difference
-between "our eval passed" and "our eval actually protects the product."
+`no_table_ops` looks almost identical to the baseline at the top line, yet it has
+lost an entire capability. Per-category gating is what catches that before it
+ships, which is the difference between "our eval passed" and "our eval actually
+protects the product."
 
 ## Run it
 

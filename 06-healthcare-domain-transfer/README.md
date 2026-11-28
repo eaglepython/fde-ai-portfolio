@@ -1,17 +1,32 @@
 # 06 - Domain Transfer: the Harness on Healthcare
 
-The five finance projects all run on FinQA. This one makes the case that the
-approach is not finance-specific: the same pipeline (map a dataset into a common
-schema, retrieve evidence, profile the data, evaluate a baseline, break the
-results down) transfers to healthcare with only the judge changing.
+## Problem
+
+Evaluation tooling that only works in one domain is throwaway, and a
+healthy-looking accuracy number can hide a failure exactly where the stakes are
+highest.
+
+## Goal
+
+Prove the approach is not finance-specific, and keep evaluation honest where a
+wrong answer has real consequences.
+
+## Approach
+
+Plug a medical-QA dataset into the same pipeline (map into a common schema,
+retrieve evidence, profile the data, evaluate a baseline, break the results down),
+changing only the judge from numeric matching to label matching with a confusion
+matrix. The adapter, retrieval, profiling, and evaluation structure stay the same.
 
 **Dataset:** PubMedQA, expert-labeled biomedical question answering over paper
 abstracts, with a yes / no / maybe decision (https://github.com/pubmedqa/pubmedqa).
 
-**What changes from the finance projects:** finance answers are numbers, so the
-judge was numeric matching. Healthcare answers are labels, so the judge is label
-matching with a confusion matrix. The adapter, retrieval, profiling, and
-evaluation structure are the same.
+## Impact
+
+Moving the whole toolkit from finance to healthcare cost one adapter and a judge
+swap, which is the payoff of a domain-agnostic design. And the confusion matrix
+exposes a 58.7% baseline that never predicts "maybe" and misses two-thirds of
+"no", exactly the kind of silent failure that hurts most in a clinical setting.
 
 ## Results (n = 600)
 
@@ -27,7 +42,7 @@ evaluation structure are the same.
 
 ## What this shows
 
-Two things. First, **domain transfer**: the finance
+Two things that matter in practice. First, **domain transfer**: the finance
 harness ran on healthcare data by writing one adapter and swapping the judge, which
 is the payoff of a domain-agnostic design. Second, **honest evaluation under class
 imbalance**: a 58.7% number looks fine until the confusion matrix shows the model

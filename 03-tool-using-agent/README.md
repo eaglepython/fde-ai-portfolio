@@ -1,19 +1,34 @@
 # 03 - Tool-Using Agent with an Observable Trace
 
-A production agent is a loop, not a prompt: it thinks, calls a tool, reads the
-result, and repeats. This project builds that loop explicitly over real FinQA
-questions, with two tools and a full trace of every step.
+**A production agent is a loop, not a prompt, and when it fails in the wild you get a
+log, not a debugger.**
 
-- **Tools:** a `retrieve` tool (find relevant evidence) and a `calc` tool (the
-  agent must call it to do arithmetic, it cannot just assert a number).
-- **Trace:** every thought, tool call, arguments, and observation is logged, so
-  the run is auditable, exactly what you need to debug an agent in production.
-- **Analysis:** accuracy by reasoning depth (1-step vs multi-step) and how tool
-  calls are spent across the run.
+## Problem
 
-The planner is a transparent rule-based policy, so this runs with no API. The
-architecture (tool registry, trace, step loop) is what you keep when you swap the
-policy for an LLM; only `plan_op()` changes.
+A real agent thinks, calls a tool, reads the result, and repeats. When that loop fails
+in production you cannot attach a debugger, you only have whatever it logged, and most
+agent demos log nothing.
+
+## Goal
+
+Make every step of the loop auditable, so a wrong answer can be traced to the exact step
+that broke instead of guessed at.
+
+## Approach
+
+Build the loop explicitly over real FinQA questions with two tools, a `retrieve` tool
+for evidence and a `calc` tool the agent must call to do arithmetic (it cannot just
+assert a number), and log every thought, tool call, argument, and observation. The
+planner is a transparent rule-based policy so it runs with no API; the architecture
+(tool registry, trace, step loop) is what you keep when you swap the policy for an LLM,
+where only `plan_op()` changes.
+
+## Impact
+
+The trace turns an agent failure into a fast diagnosis: it shows exactly where a run
+goes wrong (usually number selection, not the arithmetic), which is the information you
+need to fix it. Observability like this is what keeps an agent maintainable over time,
+not just impressive in a demo.
 
 ## A real trace
 
@@ -44,10 +59,3 @@ LLM policy earns its keep.
 pip install matplotlib
 python tool_agent.py
 ```
-
-## Why it matters for production
-
-Observability is what separates a demo agent from one you can operate. The trace
-here is the same pattern you would ship: structured steps you can log, replay, and
-evaluate. Swap the rule-based planner for an LLM and the harness, trace, and
-analysis all carry over unchanged.

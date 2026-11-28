@@ -1,9 +1,27 @@
 # 05 - Data Quality and Taxonomy Studio
 
-Training and evaluation data is only as good as its weakest items. Before you
-train or benchmark on a dataset, profile it: what is in it, how clean it is, and
-what is duplicated. This tool does all three on real FinQA data and exports the
-suspect items ready for human review in Argilla.
+## Problem
+
+Every model and every eval is only as good as the data under it. A test set you
+never profiled is one you do not really understand, and corrupt or duplicated
+items silently poison every metric computed on them.
+
+## Goal
+
+Find the corrupt and duplicated items before they ever reach training or
+evaluation.
+
+## Approach
+
+Profile a dataset three ways on real FinQA data: a taxonomy of what is in it, five
+automated quality checks that flag suspect items, and near-duplicate detection.
+Flagged items export to an Argilla-compatible JSONL for human review.
+
+## Impact
+
+Clean, understood data is the quiet foundation every downstream result depends on.
+Catching the corrupt items here, before training or evaluation, is what keeps every
+later metric, and every decision made from it, honest.
 
 ## What it profiles (n = 300)
 

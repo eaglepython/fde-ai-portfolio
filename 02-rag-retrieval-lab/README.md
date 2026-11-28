@@ -1,12 +1,32 @@
 # 02 - RAG Retrieval Lab
 
-**Question:** before you blame the model for a wrong RAG answer, was the right
-evidence even retrieved? This lab measures that.
+**Before you blame the model for a wrong RAG answer, was the right evidence even
+retrieved? This lab measures that.**
 
-It compares three offline retrievers on 300 real FinQA questions and scores them
-against the annotated gold evidence, using recall@k (did we retrieve the gold
-evidence in the top k?) and mean reciprocal rank (how high was the first correct
-piece?).
+## Problem
+
+Retrieval is the ceiling on every RAG system. If the supporting evidence never lands in
+the model's context, no model, however strong, can answer from it. Yet when the answer
+is wrong people blame the model, and most demos never even report whether retrieval
+found the evidence.
+
+## Goal
+
+Separate retrieval quality from answer quality, and measure it on your own data instead
+of trusting a popular default.
+
+## Approach
+
+Compare three offline retrievers on 300 real FinQA questions, scored against the
+annotated gold evidence by recall@k (was the gold evidence in the top k?) and mean
+reciprocal rank (how high was the first correct piece?).
+
+## Impact
+
+TF-IDF beats the BM25 default here by about 15 points of recall@5 (0.75 vs 0.60), a
+ceiling no amount of model tuning could recover. The lasting lesson outlives the number:
+measure retrieval on your own corpus every time. Swap in embedding retrievers or a
+reranker, rerun, and you have an apples-to-apples comparison instead of a vibe.
 
 ## Results (n = 300)
 
@@ -40,9 +60,3 @@ python retrieval_lab.py
 
 Uses `../data/finqa_dev300.json` (a real slice of the FinQA dev set). No API, no
 model download.
-
-## Why it matters for production
-
-Separating retrieval quality from answer quality is the first move in debugging a
-RAG system. This lab is the template: swap in embedding retrievers or a reranker,
-rerun, and you have an apples-to-apples comparison instead of a vibe.
