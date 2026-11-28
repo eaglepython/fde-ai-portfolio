@@ -1,0 +1,9 @@
+{
+  "n": 60,
+  "n_flagged": 8,
+  "flag_counts": {
+    "answer_text_mismatch": 8,
+    "program_not_executable": 2
+  },
+  "mean_quality": 0.967
+}

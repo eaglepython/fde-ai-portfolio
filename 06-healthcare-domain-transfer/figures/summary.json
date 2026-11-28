@@ -1,0 +1,16 @@
+{
+  "n": 600,
+  "class_balance": {
+    "yes": 339,
+    "no": 189,
+    "maybe": 72
+  },
+  "majority_accuracy": 0.565,
+  "lexical_baseline_accuracy": 0.5867,
+  "per_class_recall": {
+    "yes": 0.861,
+    "no": 0.317,
+    "maybe": 0.0
+  },
+  "retrieval_top_is_lead": 0.638
+}

@@ -1,0 +1,68 @@
+{
+  "n": 300,
+  "taxonomy_op": {
+    "divide": 118,
+    "subtract": 115,
+    "add": 34,
+    "multiply": 18,
+    "table_average": 6,
+    "table_sum": 3,
+    "greater": 2,
+    "table_min": 1,
+    "table_max": 3
+  },
+  "evidence": {
+    "table": 186,
+    "hybrid": 52,
+    "text": 62
+  },
+  "hops": {
+    "1": 181,
+    "2": 98,
+    "3": 21
+  },
+  "flagged": 28,
+  "flag_counts": {
+    "answer_text_mismatch": 26,
+    "non_numeric_answer": 2
+  },
+  "near_duplicate_pairs": 18,
+  "mean_quality": 0.981,
+  "top_duplicates": [
+    {
+      "i": 2,
+      "j": 157,
+      "sim": 1.0,
+      "qi": "what percentage of the total oil and gas mmboe comes from canada?",
+      "qj": "what percentage of the total oil and gas mmboe comes from canada?"
+    },
+    {
+      "i": 249,
+      "j": 263,
+      "sim": 1.0,
+      "qi": "what percent of assets acquired by the acquisition are non-tangible assets?",
+      "qj": "what percent of assets acquired by the acquisition are non-tangible assets?"
+    },
+    {
+      "i": 78,
+      "j": 187,
+      "sim": 0.973,
+      "qi": "what portion of the adjusted consolidated cash flow for the twelve months ended december 31 , 2005 is related to tower cash flow?",
+      "qj": "what portion of the adjusted consolidated cash flow for the twelve months ended december 31 , 2005 is related to non-tower cash flow?"
+    },
+    {
+      "i": 159,
+      "j": 161,
+      "sim": 0.946,
+      "qi": "what was the total net change in net fair value of derivatives outstanding at between 2007 and 2008 in thousands?",
+      "qj": "what was the percentage change in net fair value of derivatives outstanding at between 2007 and 2008 in thousands?"
+    },
+    {
+      "i": 81,
+      "j": 268,
+      "sim": 0.945,
+      "qi": "what is the percentage change in the weighted-average discount rate for u.s . pension plans from 2014 to 2015?",
+      "qj": "what is the percentage change in the weighted-average discount rate for non-u.s . pension plans from 2014 to 2015?"
+    }
+  ]
+}

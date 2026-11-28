@@ -1,0 +1,28 @@
+{
+  "dataset_size": 60,
+  "agent": "baseline",
+  "retriever": "tfidf",
+  "judge": "numeric",
+  "k": 5,
+  "execution_accuracy": 0.05,
+  "retrieval_recall_at_k": 0.7667,
+  "accuracy_by_op_type": {
+    "add": 0,
+    "divide": 0.1176,
+    "multi_step": 0.0435,
+    "multiply": 0,
+    "subtract": 0,
+    "table_average": 0
+  },
+  "accuracy_by_evidence_type": {
+    "hybrid": 0.125,
+    "table": 0.0238,
+    "text": 0.1
+  },
+  "failure_modes": {
+    "correct": 3,
+    "wrong_value": 34,
+    "calculation_error": 14,
+    "retrieval_miss": 9
+  }
+}

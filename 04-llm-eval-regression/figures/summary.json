@@ -1,0 +1,44 @@
+{
+  "n": 298,
+  "overall": {
+    "full_solver": 0.9597,
+    "no_table_ops": 0.9497,
+    "broken_subtract": 0.5839
+  },
+  "matrix": {
+    "full_solver": {
+      "add": 1,
+      "divide": 0.9831,
+      "multiply": 1,
+      "subtract": 1,
+      "table_average": 0,
+      "table_max": 0.6667,
+      "table_min": 1,
+      "table_sum": 0
+    },
+    "no_table_ops": {
+      "add": 1,
+      "divide": 0.9831,
+      "multiply": 1,
+      "subtract": 1,
+      "table_average": 0,
+      "table_max": 0,
+      "table_min": 0,
+      "table_sum": 0
+    },
+    "broken_subtract": {
+      "add": 1,
+      "divide": 0.9237,
+      "multiply": 0.8889,
+      "subtract": 0.1043,
+      "table_average": 0,
+      "table_max": 0.6667,
+      "table_min": 1,
+      "table_sum": 0
+    }
+  },
+  "gate_results": {
+    "no_table_ops": false,
+    "broken_subtract": false
+  }
+}

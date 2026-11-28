@@ -1,0 +1,14 @@
+{
+  "n": 298,
+  "overall_accuracy": 0.0403,
+  "accuracy_by_depth": {
+    "1-step": 0.0447,
+    "multi-step": 0.0336
+  },
+  "tool_calls": {
+    "retrieve": 298,
+    "parse": 298,
+    "calc": 291,
+    "stop": 7
+  }
+}
