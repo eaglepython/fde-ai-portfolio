@@ -1,6 +1,6 @@
 <div align="center">
 
-# FDE AI Portfolio
+# Forward-Deployed AI Engineering Portfolio
 
 **Six focused projects on the engineering behind reliable LLM agents: evaluation, retrieval, agents, regression gating, and data quality, shown across finance and healthcare.**
 
