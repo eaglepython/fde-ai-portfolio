@@ -27,7 +27,7 @@ evaluation structure are the same.
 
 ## What this shows
 
-Two things an FDE interviewer cares about. First, **domain transfer**: the finance
+Two things. First, **domain transfer**: the finance
 harness ran on healthcare data by writing one adapter and swapping the judge, which
 is the payoff of a domain-agnostic design. Second, **honest evaluation under class
 imbalance**: a 58.7% number looks fine until the confusion matrix shows the model
